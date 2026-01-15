@@ -46,7 +46,14 @@ ORDER BY `surname` ASC, `name` ASC;
 
 
 5. Selezionare tutti i corsi di laurea con i relativi corsi e insegnanti
-
+SELECT `degrees`.`name` AS `degress_name`,  `courses`.`name` AS `courses_name`, `teachers`.`name` AS `teachers_name` , `teachers`.`surname` AS `teachers_surname`
+FROM `degrees`
+INNER JOIN `courses`
+ON `degrees`.`id` = `courses`.`degree_id`
+INNER JOIN `course_teacher`
+ON `courses`.`id` = `course_teacher`.`course_id`
+INNER JOIN `teachers`
+ON `teachers`.`id` = `course_teacher`.`teacher_id`
 
 
 
@@ -56,12 +63,17 @@ ORDER BY `surname` ASC, `name` ASC;
 
 
 6. Selezionare tutti i docenti che insegnano nel Dipartimento di Matematica (54)
-
-
-
-
-
-
+SELECT DISTINCT `teachers`.* , `departments`.`name`
+FROM `departments`
+INNER JOIN `degrees`
+ON `departments`.`id` = `degrees`.`department_id`
+INNER JOIN 	`courses` 
+ON `degrees`.`id` = `courses`.`degree_id`
+INNER JOIN `course_teacher`
+ON `courses`.`id` = `course_teacher`.`course_id`
+INNER JOIN `teachers`
+ON `teachers`.`id` = `course_teacher`.`teacher_id`
+WHERE `departments`.`name` = "Dipartimento di Matematica"
 
 
 
